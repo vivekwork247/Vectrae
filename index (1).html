@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vectrae Infotech Pvt. Ltd. | Integrated Technology Solutions for the Modern Enterprise</title>
+<meta name="description" content="Vectrae Infotech delivers end-to-end enterprise technology across AV, Networking, Data Center, End Computing, Power and Managed IT Services. 2,300+ enterprise clients, 43 OEM partners, PAN-India delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT:'#1A3C6E', 50:'#EBF3FB', 100:'#D0D7E3', 600:'#2D6BB5', 700:'#1A3C6E', 900:'#0F2545' },
+          orange: { DEFAULT:'#E8500A', 600:'#E8500A', 700:'#C7420A' },
+          ink: { DEFAULT:'#1A1A1A', soft:'#4A4A4A', faint:'#777777' }
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"','sans-serif'],
+          body: ['Inter','sans-serif']
+        },
+        boxShadow: { card: '0 4px 24px rgba(0,0,0,0.08)' }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color:#1A1A1A; }
+  h1,h2,h3,h4,.font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .page { display:none; }
+  .page.active { display:block; }
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .fade-up { animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+  .counter { font-variant-numeric: tabular-nums; }
+  .mega { opacity:0; visibility:hidden; transform: translateY(8px); transition: all .18s ease; }
+  .group:hover .mega, .mega:hover { opacity:1; visibility:visible; transform: translateY(0); }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-thumb { background:#D0D7E3; border-radius:8px; }
+  .logo-strip img { filter: grayscale(1); opacity:.6; transition:.25s; }
+  .logo-strip img:hover { filter:grayscale(0); opacity:1; }
+  #enquiryModal { transition: opacity .25s ease; }
+  .modal-panel { transition: transform .3s ease; }
+  input:focus, select:focus, textarea:focus { outline:none; box-shadow:0 0 0 3px rgba(45,107,181,.25); border-color:#2D6BB5; }
+  .skeleton-badge { letter-spacing:.14em; }
+
+  /* shrink header on scroll */
+  #siteHeader.is-scrolled { box-shadow: 0 6px 24px rgba(15,37,69,.25); }
+  #siteHeader.is-scrolled #utilityRow { max-height:0; padding-top:0; padding-bottom:0; opacity:0; border-bottom-width:0; }
+  #siteHeader.is-scrolled #navRow { height:60px; }
+  #utilityRow { max-height:44px; }
+
+  /* live scrolling partner / client logo feed */
+  .marquee-wrap { overflow:hidden; position:relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .marquee-track { display:flex; width:max-content; animation: marquee linear infinite; }
+  .marquee-track.reverse { animation-direction: reverse; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .marquee-chip { display:flex; align-items:center; gap:.5rem; white-space:nowrap; }
+
+  /* modern hero */
+  .hero-modern { position:relative; overflow:hidden; background: radial-gradient(1200px 500px at 15% -10%, rgba(45,107,181,.35), transparent 60%), linear-gradient(135deg,#0F2545 0%,#1A3C6E 55%,#123057 100%); }
+  .hero-eyebrow { display:inline-flex; align-items:center; gap:.6rem; }
+  .hero-eyebrow::before { content:''; width:24px; height:2px; background:#E8500A; display:inline-block; }
+  .hero-glass { background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); backdrop-filter: blur(10px); }
+  .hero-glass-row { background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); }
+</style>
+</head>
+<body class="bg-white text-ink antialiased">
+
+<!-- ============ NAVIGATION (single navy header, utility row + nav row) ============ -->
+<header id="siteHeader" class="sticky top-0 z-40 bg-navy-900 transition-all duration-300">
+  <!-- utility row -->
+  <div id="utilityRow" class="hidden md:block border-b border-white/10 overflow-hidden transition-all duration-300">
+    <div class="max-w-[1280px] mx-auto px-6 py-2 flex items-center justify-between text-[12px] text-white/60">
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-1.5">📞 +91-11-40590964</span>
+        <span class="flex items-center gap-1.5">✉️ enquiry@vectrae.com</span>
+        <span class="hidden xl:flex items-center gap-1.5">A-16/B-1 Ext, Mohan Co-Op Industrial Estate, New Delhi – 110044</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-white/70 font-medium">
+        <span>2,300+ Enterprise Clients</span><span class="text-orange">•</span><span>43 OEM Partners</span><span class="text-orange">•</span><span>PAN-India Delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- nav row -->
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div id="navRow" class="flex items-center justify-between h-[76px] transition-all duration-300">
+      <a href="#/" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://vectrae.com/wp-content/uploads/2024/09/logo-2.png" alt="Vectrae Infotech" class="h-9 w-auto brightness-0 invert" onerror="this.style.display='none'">
+        <span class="font-display font-extrabold text-xl text-white tracking-tight">Vectrae</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center font-display text-[14px] font-semibold text-white/85">
+        <a href="#/" onclick="navigate('home')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Home</a>
+
+        <div class="relative group">
+          <button class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition flex items-center gap-1">Solutions <span class="text-[10px] mt-0.5">▾</span></button>
+          <div class="mega absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[720px] z-50">
+            <div class="bg-white rounded-2xl shadow-2xl border border-navy-100 p-6 grid grid-cols-2 gap-2" id="megaSolutions"></div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition flex items-center gap-1">Industries <span class="text-[10px] mt-0.5">▾</span></button>
+          <div class="mega absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[560px] z-50">
+            <div class="bg-white rounded-2xl shadow-2xl border border-navy-100 p-6 grid grid-cols-2 gap-1" id="megaIndustries"></div>
+          </div>
+        </div>
+
+        <a href="#/case-studies" onclick="navigate('case-studies')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Case Studies</a>
+        <a href="#/partners" onclick="navigate('partners')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Partners</a>
+        <a href="#/resources" onclick="navigate('resources')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Resources</a>
+        <a href="#/about" onclick="navigate('about')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">About</a>
+        <a href="#/careers" onclick="navigate('careers')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Careers</a>
+        <a href="#/contact" onclick="navigate('contact')" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/10 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openEnquiry('Header CTA')" class="px-5 py-2.5 rounded-lg bg-orange text-white font-display font-bold text-sm shadow hover:bg-orange-700 transition shrink-0">Get a Quote</button>
+        <button class="lg:hidden text-white text-2xl" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">☰</button>
+      </div>
+    </div>
+  </div>
+  <!-- mobile nav -->
+  <div id="mobileNav" class="hidden lg:hidden border-t border-white/10 bg-navy-900 px-6 py-4 space-y-1 font-display font-semibold text-white text-sm max-h-[70vh] overflow-y-auto">
+    <a href="#/" onclick="navigate('home')" class="block py-2">Home</a>
+    <a href="#/solutions" onclick="navigate('solutions')" class="block py-2">Solutions</a>
+    <a href="#/industries" onclick="navigate('industries')" class="block py-2">Industries</a>
+    <a href="#/case-studies" onclick="navigate('case-studies')" class="block py-2">Case Studies</a>
+    <a href="#/partners" onclick="navigate('partners')" class="block py-2">Partners</a>
+    <a href="#/resources" onclick="navigate('resources')" class="block py-2">Resources</a>
+    <a href="#/about" onclick="navigate('about')" class="block py-2">About</a>
+    <a href="#/careers" onclick="navigate('careers')" class="block py-2">Careers</a>
+    <a href="#/contact" onclick="navigate('contact')" class="block py-2">Contact</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-navy-900 text-white/80 mt-0">
+  <div id="footerOemStrip" class="border-b border-white/10 py-6 overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <p class="text-center text-xs tracking-widest text-white/40 mb-3 font-display">POWERED BY 43 GLOBAL TECHNOLOGY PARTNERS</p>
+      <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-white/50 text-sm font-semibold" id="footerOems"></div>
+    </div>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-6 py-14 grid md:grid-cols-4 gap-10">
+    <div>
+      <div class="font-display font-extrabold text-2xl text-white mb-3">VECTRAE</div>
+      <p class="text-sm leading-relaxed text-white/60">Vectrae Infotech Pvt. Ltd. is India's full-spectrum enterprise technology partner — AV, Networking, Data Center, End Computing, Power and Managed IT under one roof.</p>
+      <div class="flex gap-3 mt-4 text-sm">
+        <a href="https://in.linkedin.com/company/vectraeinfotechpvtltd." target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange">in</a>
+        <a href="https://www.instagram.com/vectraeinfotech/" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange">ig</a>
+        <a href="https://www.facebook.com/vectraee/" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange">fb</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white mb-3 text-sm tracking-wide">SOLUTIONS</h4>
+      <ul class="space-y-2 text-sm" id="footerSolutions"></ul>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white mb-3 text-sm tracking-wide">INDUSTRIES</h4>
+      <ul class="space-y-2 text-sm" id="footerIndustries"></ul>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white mb-3 text-sm tracking-wide">QUICK LINKS</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#/case-studies" onclick="navigate('case-studies')" class="hover:text-orange">Case Studies</a></li>
+        <li><a href="#/partners" onclick="navigate('partners')" class="hover:text-orange">Partners</a></li>
+        <li><a href="#/resources" onclick="navigate('resources')" class="hover:text-orange">Resources</a></li>
+        <li><a href="#/about" onclick="navigate('about')" class="hover:text-orange">About Us</a></li>
+        <li><a href="#/careers" onclick="navigate('careers')" class="hover:text-orange">Careers</a></li>
+        <li><a href="#/contact" onclick="navigate('contact')" class="hover:text-orange">Contact Us</a></li>
+      </ul>
+      <p class="text-sm mt-4 text-white/60">📞 +91-11-40590964<br>✉️ enquiry@vectrae.com</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/40">
+    Copyright © 2026 Vectrae Infotech Pvt. Ltd. | <a href="#" class="hover:text-white/70">Privacy Policy</a> | <a href="#" class="hover:text-white/70">Terms of Use</a> — Prototype build for internal review.
+  </div>
+</footer>
+
+<!-- ============ FLOATING CTAs ============ -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+  <a href="https://wa.me/911140590964" target="_blank" title="Chat on WhatsApp" class="w-14 h-14 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center text-white text-2xl hover:scale-105 transition">
+    ✆
+  </a>
+  <button onclick="openEnquiry('Floating Button')" class="px-5 py-3.5 rounded-full bg-orange text-white font-display font-bold shadow-xl hover:bg-orange-700 hover:scale-105 transition flex items-center gap-2">
+    <span>Request a Consultation</span>
+  </button>
+</div>
+
+<!-- ============ ENQUIRY MODAL (present on every page) ============ -->
+<div id="enquiryModal" class="fixed inset-0 z-[60] hidden opacity-0">
+  <div class="absolute inset-0 bg-navy-900/60 backdrop-blur-sm" onclick="closeEnquiry()"></div>
+  <div class="modal-panel absolute right-0 top-0 h-full w-full sm:w-[460px] bg-white shadow-2xl translate-x-full overflow-y-auto" id="modalPanel">
+    <div class="bg-navy-700 text-white p-6 sticky top-0 z-10">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl">Let's Talk Technology</h3>
+        <button onclick="closeEnquiry()" class="text-white/70 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <p class="text-white/70 text-sm mt-1">We respond within 4 business hours.</p>
+      <p class="text-orange text-xs font-semibold mt-2" id="modalContext"></p>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="submitEnquiry(event)">
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Full Name *</label>
+        <input required type="text" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Company Name *</label>
+        <input required type="text" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Work Email *</label>
+        <input required type="email" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Phone Number *</label>
+        <input required type="tel" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Designation / Role</label>
+        <input type="text" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Company Size</label>
+        <select class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm bg-white">
+          <option>&lt;50 employees</option><option>50–200 employees</option><option>200–1,000 employees</option><option>1,000+ employees</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-2">Solution Area of Interest</label>
+        <div class="grid grid-cols-2 gap-2 text-xs" id="modalCheckboxes"></div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">Message / Requirement</label>
+        <textarea rows="3" class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-ink-soft mb-1">How did you hear about us?</label>
+        <select class="w-full border border-navy-100 rounded-lg px-3 py-2.5 text-sm bg-white">
+          <option>Google Search</option><option>LinkedIn</option><option>Referral</option><option>Event</option><option>Other</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full py-3.5 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Request a Consultation</button>
+      <p class="text-[11px] text-ink-faint text-center">By submitting, you agree to be contacted by Vectrae Infotech regarding your enquiry.</p>
+    </form>
+  </div>
+</div>
+
+<!-- success toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-navy-900 text-white px-6 py-3 rounded-lg shadow-xl text-sm font-semibold">✓ Thank you — our team will reach out within 4 business hours.</div>
+
+<script>
+/* ===================================================================
+   DATA LAYER — sourced from Vectrae Website Blueprint (client doc)
+   =================================================================== */
+const SOLUTIONS = [
+  { slug:'av-solutions', title:'Audio Visual Solutions', short:'End-to-end AV for meeting rooms, boardrooms, auditoriums & command centres',
+    seoTitle:'AV Solutions for Enterprises | Meeting Rooms, Video Conferencing | Vectrae',
+    metaDesc:'Vectrae delivers complete AV solutions — meeting rooms, boardrooms, video conferencing, digital signage, auditoriums & command centres. 2,300+ enterprise clients across India.',
+    hero:'Transform How Your Teams Collaborate',
+    intro:'Vectrae\'s AV practice covers the full spectrum of enterprise collaboration technology — from single boardrooms to PAN-India rollouts across hundreds of meeting rooms. We design, integrate, and support Microsoft Teams Rooms, Zoom Rooms, digital signage networks, auditoriums and mission-critical command centres, backed by 250+ certified engineers and a 43-partner OEM roster.',
+    subservices:[
+      {n:'Meeting Room & Boardroom Solutions', d:'Turnkey AV for huddle rooms through executive boardrooms — displays, audio, control systems.'},
+      {n:'Video Conferencing & Unified Communication', d:'Microsoft Teams Rooms and Zoom Rooms design, deployment and lifecycle support.'},
+      {n:'Digital Signage & Video Wall Solutions', d:'Content-managed signage networks and large-format video walls for lobbies and command centres.'},
+      {n:'Auditorium & Training Room Solutions', d:'Large-venue audio, projection and simultaneous interpretation systems.'},
+      {n:'Command Centre — NOC & SOC Solutions', d:'24/7 monitoring wall infrastructure for network and security operations centres.'},
+      {n:'AV Consulting, Design, Integration & AMC', d:'Needs assessment, system design, integration and ongoing annual maintenance.'},
+    ],
+    oems:['Crestron','Extron','Cisco','Poly','Jabra','Samsung','LG','Sony','Bosch','Sennheiser','Harman','QSC','Biamp','Yealink','Huddly','Key Digital','Aurora','ATEN','Lightware','AMX','Atlona','Prysm','Audio-Technica','Kramer'],
+    trust:'250+ enterprise AV rooms deployed and supported across India',
+    cta:'Request AV Site Assessment' },
+
+  { slug:'networking-security', title:'Networking & Security', short:'Enterprise networking, wireless infrastructure, firewall & secure connectivity',
+    seoTitle:'Enterprise Networking & Security Solutions India | Vectrae Infotech',
+    metaDesc:'End-to-end networking and cybersecurity solutions — wireless infrastructure, firewall, network security, and secure connectivity. Cisco, Palo Alto, Fortinet, Sophos.',
+    hero:'Secure, Scalable, Always-On Networks for Your Enterprise',
+    intro:'From campus LAN and enterprise Wi-Fi to next-generation firewalls and secure connectivity, Vectrae builds networks that scale with your business while staying protected against modern threats — backed by certified Cisco, Palo Alto Networks and Fortinet specialists.',
+    subservices:[
+      {n:'Enterprise Networking', d:'Campus LAN, SD-WAN and structured cabling for multi-site organisations.'},
+      {n:'Wireless Infrastructure', d:'High-density enterprise and campus Wi-Fi design, deployment and management.'},
+      {n:'Firewall & Network Security', d:'Next-gen firewalls, intrusion prevention and perimeter security architecture.'},
+      {n:'Secure Connectivity', d:'VPN, zero-trust access and secure remote connectivity for hybrid workforces.'},
+      {n:'Software Licenses', d:'Procurement and lifecycle management of security and networking software licenses.'},
+    ],
+    oems:['Cisco','Palo Alto Networks','Fortinet','Sophos','McAfee','D-Link','CommScope'],
+    trust:'500+ enterprise network deployments across India',
+    cta:'Get a Network Security Audit' },
+
+  { slug:'data-center', title:'Data Center Solutions', short:'Greenfield/brownfield DC infrastructure, servers, cloud & disaster recovery',
+    seoTitle:'Data Center Solutions India | Greenfield & Brownfield DC | Vectrae',
+    metaDesc:'Vectrae builds and manages enterprise data centers — from greenfield infrastructure to cloud migration, server solutions, and disaster recovery.',
+    hero:'Build the Data Center Your Business Deserves',
+    intro:'Whether you\'re standing up a greenfield facility or modernising an existing one, Vectrae delivers the infrastructure, servers, cloud architecture and disaster recovery design that keeps mission-critical workloads running.',
+    subservices:[
+      {n:'DC Infrastructure (Greenfield & Brownfield)', d:'Facility design, racking, cooling and power infrastructure for new or existing data centers.'},
+      {n:'Server Solutions', d:'Enterprise server sizing, procurement, virtualization and deployment.'},
+      {n:'Cloud (Private / Public / Hybrid)', d:'Cloud architecture, migration and management across deployment models.'},
+      {n:'Backup, Storage & Disaster Recovery', d:'Storage architecture, backup strategy and business continuity planning.'},
+      {n:'Monitoring & Management', d:'Proactive monitoring, capacity planning and managed DC operations.'},
+    ],
+    oems:['Dell','HP','Lenovo','APC by Schneider Electric','CommScope'],
+    trust:'Enterprise-grade data center builds delivered PAN-India',
+    cta:'Schedule a Data Center Consultation' },
+
+  { slug:'end-computing', title:'End Computing Solutions', short:'Laptops, workstations, thin clients, monitors & enterprise peripherals',
+    seoTitle:'End User Computing Solutions India | Laptops, Workstations, EUC | Vectrae',
+    metaDesc:'Enterprise laptops, desktops, workstations, thin clients, monitors, docking stations and EUC solutions from Lenovo, Dell, HP, Acer and more.',
+    hero:'Equip Every Employee with the Right Technology',
+    intro:'Employee productivity depends on the reliability of the devices they use every day. Vectrae partners with the world\'s leading OEMs to deliver, deploy and support laptops, workstations, thin clients and peripherals at enterprise scale.',
+    subservices:[
+      {n:'Business Laptops & Desktops', d:'Standardised fleets sourced and configured for enterprise rollout.'},
+      {n:'High-Performance Workstations', d:'Engineering and design-grade workstations for compute-intensive teams.'},
+      {n:'Thin Clients', d:'Centralised, secure endpoint computing for VDI environments.'},
+      {n:'Collaboration Devices', d:'Headsets, webcams and personal conferencing devices for hybrid work.'},
+      {n:'Monitors, Docking Stations & Peripherals', d:'Complete desk setups from displays to docking and input devices.'},
+      {n:'EUC Solutions', d:'End-user computing strategy, imaging, asset management and lifecycle support.'},
+    ],
+    oems:['Lenovo','Dell','HP','Acer','Microsoft','Samsung','LG','Targus','Kensington','Logitech'],
+    trust:'Device fleets deployed for enterprises of 1,000+ users',
+    cta:'Request a Device Procurement Quote' },
+
+  { slug:'it-spares-accessories', title:'IT Spares & Accessories', short:'Fast-delivery enterprise IT components, accessories & spare parts',
+    seoTitle:'Enterprise IT Spares & Accessories | Fast Delivery | Vectrae Infotech',
+    metaDesc:'Reliable supply of enterprise IT peripherals, spare parts, workplace accessories, and storage & connectivity solutions. Quick nationwide delivery.',
+    hero:'Keep Your Enterprise Running — Zero Downtime, Guaranteed Delivery',
+    intro:'Few companies in India can offer spares for all OEM products the way Vectrae does. We stock regular and hard-to-find spare parts — from batteries and adapters to motherboards and power supplies — with nationwide fulfilment that keeps your fleet running.',
+    subservices:[
+      {n:'Enterprise IT Peripherals', d:'Genuine OEM peripherals sourced and delivered at scale.'},
+      {n:'Workplace Accessories', d:'Ergonomic and productivity accessories for the modern workplace.'},
+      {n:'Spare Parts & IT Components', d:'Batteries, adapters, screens, motherboards, memory, power supplies and more.'},
+      {n:'Storage & Connectivity', d:'External storage, cabling and connectivity accessories for every environment.'},
+    ],
+    oems:['Jabra','Poly','Logitech','3M','Kensington','Targus','Philips'],
+    trust:'Fast delivery | Genuine OEM parts | Nationwide fulfilment',
+    cta:'Submit a Procurement Requirement' },
+
+  { slug:'power-solutions', title:'Power Solutions', short:'UPS, power backup, distribution & critical infrastructure power management',
+    seoTitle:'Enterprise UPS & Power Solutions India | Vectrae Infotech',
+    metaDesc:'Critical power infrastructure for enterprises — UPS, power backup, distribution units, and power management for data centers and corporate offices.',
+    hero:'Zero Downtime Starts with the Right Power Strategy',
+    intro:'From single-rack UPS to facility-wide power distribution, Vectrae designs critical power infrastructure that protects your data centers, offices and command centres from disruption.',
+    subservices:[
+      {n:'UPS Systems', d:'Right-sized UPS solutions for offices, server rooms and data centers.'},
+      {n:'Power Backup', d:'Backup power strategy and battery infrastructure for continuous operations.'},
+      {n:'Power Distribution', d:'PDU design and installation for facility and rack-level distribution.'},
+      {n:'Critical Infrastructure Power Management', d:'Monitoring and management of power infrastructure for mission-critical sites.'},
+    ],
+    oems:['APC by Schneider Electric','Schneider Electric'],
+    trust:'Powering critical infrastructure across PAN-India facilities',
+    cta:'Get a Power Infrastructure Assessment' },
+
+  { slug:'managed-it-services', title:'Managed IT Services', short:'Proactive AMC, remote monitoring, helpdesk & full managed IT support',
+    seoTitle:'Managed IT Services India | AMC & IT Support | Vectrae Infotech',
+    metaDesc:'Proactive managed IT services — AMC, remote monitoring, helpdesk support, and end-to-end IT management for enterprises across India.',
+    hero:'Focus on Your Business. We\'ll Run Your IT.',
+    intro:'Vectrae\'s Managed IT Services give you a dedicated account manager, proactive monitoring and guaranteed response times — so your internal teams can focus on the business, not break-fix tickets.',
+    subservices:[
+      {n:'Annual Maintenance Contracts (AMC)', d:'Comprehensive hardware and infrastructure maintenance agreements.'},
+      {n:'Remote Monitoring & Management', d:'24/7 proactive monitoring of infrastructure health and performance.'},
+      {n:'IT Helpdesk Support', d:'Tiered helpdesk support for end-user and infrastructure issues.'},
+      {n:'Moves, Adds & Changes', d:'Managed execution of office moves, expansions and infrastructure changes.'},
+      {n:'Full Managed IT', d:'End-to-end IT operations management under a single SLA-backed contract.'},
+    ],
+    oems:['Cisco','Microsoft','Dell','HP','Lenovo'],
+    trust:'99.9% uptime SLA | 4-hour on-site response | Dedicated account manager',
+    cta:'Request a Managed Services Proposal' },
+];
+
+const INDUSTRIES = [
+  { slug:'it-ites', name:'IT & ITES', headline:'Technology Solutions for Technology Companies',
+    overview:'IT and ITES organisations run on scale — sprawling campuses, thousands of collaboration-first employees, and infrastructure that must be modernised continuously without disrupting delivery. Vectrae partners with India\'s largest IT and ITES employers to keep that infrastructure ahead of demand.',
+    challenges:['Scalable meeting room infrastructure across large campuses','Secure networking for high-density campuses','End-user device management at 1,000+ user scale','Continuous data center modernisation with zero downtime'],
+    clients:['Wipro','HCL Technologies','TCS','Accenture','Tech Mahindra','Genpact','Adobe','Coforge','BT','EXL','TaskUs','ELEVATE'],
+    oems:['Cisco','Dell','Lenovo','Microsoft','Crestron'],
+    caseStudy:'Large IT campus AV fitout spanning 500+ meeting rooms' },
+  { slug:'bfsi', name:'BFSI', headline:'Secure, Compliant, Always-On Technology for Financial Enterprises',
+    overview:'Banking, financial services and insurance enterprises operate under strict compliance and uptime requirements. Vectrae designs infrastructure that keeps branches connected, boardrooms functional, and data protected end to end.',
+    challenges:['Secure, compliant branch networking across hundreds of locations','Surveillance and access control at branch and data center level','Compliant, audit-ready data center infrastructure','Boardroom AV for executive and regulatory engagements'],
+    clients:['HDFC Bank','American Express','IndusInd Bank','IDFC FIRST Bank','JP Morgan','Max Life','Fidelity'],
+    oems:['Cisco','Palo Alto Networks','Fortinet','APC by Schneider Electric'],
+    caseStudy:'Multi-site secure networking rollout for a major bank' },
+  { slug:'consulting', name:'Consulting & Professional Services', headline:'Premium Workplace Technology for World-Class Consulting Firms',
+    overview:'Consulting and professional services firms need boardrooms and collaboration spaces that match the calibre of the clients they host. Vectrae delivers premium AV and secure connectivity for these environments.',
+    challenges:['Premium boardroom AV for client-facing engagements','Reliable video conferencing across Teams and Zoom','Unified communications across global offices','Secure guest networking for visiting clients and partners'],
+    clients:['EY','Deloitte','KPMG','PwC','McKinsey & Company','Mercer','Mazars'],
+    oems:['Crestron','Poly','Cisco','Microsoft'],
+    caseStudy:'Data center build supporting a global consulting firm\'s India operations' },
+  { slug:'manufacturing', name:'Manufacturing & Industrial', headline:'Robust Technology Solutions for Industrial Environments',
+    overview:'Industrial environments demand ruggedised technology that performs reliably on the factory floor as well as in the boardroom. Vectrae builds infrastructure engineered for these conditions.',
+    challenges:['Rugged networking for shop-floor environments','Industrial-grade UPS and power resilience','Command centre AV for plant operations','PA and announcement systems across large facilities'],
+    clients:['Emerson','Schneider Electric','SMS Group','Air Liquide','Valvoline','Wood'],
+    oems:['Schneider Electric','APC by Schneider Electric','Cisco'],
+    caseStudy:'Command centre build for a large industrial operations facility' },
+  { slug:'automotive', name:'Automotive', headline:'Connected Technology for a Mobile Industry',
+    overview:'Automotive enterprises operate across manufacturing plants, dealership networks and corporate offices simultaneously. Vectrae connects these environments with consistent, scalable technology.',
+    challenges:['Multi-site networking across plants and dealership networks','Digital signage for showrooms and corporate spaces','Executive boardroom AV','End computing standardisation across large workforces'],
+    clients:['Hero','Maruti Suzuki','Ford','Mahindra'],
+    oems:['Cisco','Samsung','Lenovo','Dell'],
+    caseStudy:'End computing rollout across a 1,000+ user automotive enterprise' },
+  { slug:'telecom', name:'Telecom', headline:'Infrastructure Solutions for the Infrastructure Builders',
+    overview:'Telecom operators build the networks the rest of India runs on — and their own infrastructure has to match that standard. Vectrae delivers data center, power and NOC command-centre solutions built for telecom-grade reliability.',
+    challenges:['Resilient data center infrastructure','Critical power redundancy','Carrier-grade networking','24/7 NOC command centre visualisation'],
+    clients:['Airtel'],
+    oems:['Cisco','APC by Schneider Electric','CommScope'],
+    caseStudy:'Command centre / NOC build for a leading telecom operator' },
+  { slug:'digital-platforms', name:'Internet & Digital Platforms', headline:'Fast-Scale Technology for High-Growth Digital Businesses',
+    overview:'High-growth digital platforms scale headcount and office footprint faster than almost any other sector. Vectrae supports rapid, repeatable technology rollouts that keep pace with that growth.',
+    challenges:['Rapid office fit-out on compressed timelines','AV collaboration for hybrid, fast-moving teams','Cloud-ready networking for scaling infrastructure','EUC deployment at speed and scale'],
+    clients:['Zomato','PayU','MakeMyTrip'],
+    oems:['Cisco','Microsoft','Lenovo'],
+    caseStudy:'Rapid multi-office technology rollout for a high-growth digital platform' },
+  { slug:'aerospace-defense', name:'Aerospace & Defense', headline:'Mission-Critical Technology Infrastructure',
+    overview:'Aerospace and defense organisations require infrastructure engineered to the highest security and redundancy standards. Vectrae delivers technology built for mission-critical environments.',
+    challenges:['Secure, segmented networking','High-security AV for sensitive briefings','Redundant, resilient power infrastructure','NOC/SOC command centre visualisation'],
+    clients:['Thales'],
+    oems:['Cisco','Palo Alto Networks','APC by Schneider Electric'],
+    caseStudy:'Secure command centre infrastructure for a defense-sector enterprise' },
+  { slug:'media', name:'Media & Publishing', headline:'Technology That Tells Your Story',
+    overview:'Media and publishing organisations need technology that supports both newsroom operations and premium storytelling. Vectrae delivers the display, production and networking infrastructure behind the story.',
+    challenges:['Large-format displays for newsroom and studio environments','Media production AV','Secure networking for editorial operations','Digital signage across offices and public spaces'],
+    clients:['Bennett, Coleman & Co. Ltd. (Times of India Group)'],
+    oems:['Samsung','LG','Sony','Cisco'],
+    caseStudy:'Media production and display infrastructure for a leading publishing group' },
+];
+
+const CASE_STUDIES = [
+  { id:'cs1', title:'500+ Room AV Fitout for a Leading IT Campus', industry:'IT & ITES', solution:'Audio Visual Solutions',
+    summary:'Standardised meeting-room AV across a 500+ room enterprise campus with unified control and remote monitoring.',
+    background:'A leading IT & ITES enterprise with a large India campus footprint needed to standardise collaboration technology across hundreds of meeting rooms serving a global delivery workforce.',
+    challenge:['Inconsistent AV standards across existing rooms','No centralised monitoring or remote diagnostics','Long room-booking-to-meeting-start friction','Tight rollout timeline across multiple buildings'],
+    solution:'Vectrae designed and deployed a standardised Microsoft Teams Rooms template across 500+ meeting rooms, with centralised control, remote monitoring and a phased building-by-building rollout plan to avoid business disruption.',
+    tech:['Crestron control systems','Microsoft Teams Rooms','Poly conferencing endpoints','Samsung displays'],
+    scope:'6 buildings | 500+ rooms | 1 unified monitoring dashboard',
+    results:['40% reduction in meeting start-time friction','Single-pane remote monitoring across all rooms','Phased rollout completed with zero business disruption'],
+    quote:'Vectrae\'s standardisation across our campus meeting rooms transformed how our teams collaborate.' },
+  { id:'cs2', title:'Multi-Site Secure Networking for a Major Bank', industry:'BFSI', solution:'Networking & Security',
+    summary:'Secure, compliant branch networking rolled out across a national bank branch network with centralised security monitoring.',
+    background:'A major bank required a compliant networking refresh across its branch network to support new digital banking services while meeting stringent regulatory security requirements.',
+    challenge:['Legacy branch networking unable to support new services','Fragmented security posture across branches','Compliance requirements for data protection','Need for centralised visibility across all sites'],
+    solution:'Vectrae deployed next-generation firewalls and secure SD-WAN connectivity across the branch network, backed by centralised security monitoring and a phased migration plan aligned to regulatory windows.',
+    tech:['Palo Alto Networks firewalls','Cisco SD-WAN','Fortinet endpoint security'],
+    scope:'Multi-site branch rollout | Centralised security operations',
+    results:['Unified security posture across all branches','Improved compliance audit readiness','Centralised visibility via a single security dashboard'],
+    quote:'Vectrae\'s expertise in networking and security helped us scale efficiently. Their on-demand services are both flexible and reliable.' },
+  { id:'cs3', title:'Data Center Build for a Global Consulting Firm', industry:'Consulting & Professional Services', solution:'Data Center Solutions',
+    summary:'End-to-end data center build supporting a global consulting firm\'s India operations, from design through disaster recovery.',
+    background:'A global consulting firm needed a modern data center to support its growing India operations, including compute, storage and disaster recovery.',
+    challenge:['No dedicated India-based data center infrastructure','Growing compute and storage demand','Need for a robust disaster recovery strategy'],
+    solution:'Vectrae designed and built a brownfield data center facility, including server and storage deployment and a full backup and disaster recovery architecture.',
+    tech:['Dell PowerEdge servers','APC by Schneider Electric power infrastructure','Enterprise backup and DR tooling'],
+    scope:'1 data center facility | Full backup & DR architecture',
+    results:['Dedicated India-based infrastructure delivered on schedule','Disaster recovery architecture validated end to end','Reduced dependency on external hosting'],
+    quote:'Great service from Vectrae! Their IT solutions boosted our agility, and their support team is always quick to assist.' },
+  { id:'cs4', title:'End Computing Rollout for a 1,000+ User Enterprise', industry:'Automotive', solution:'End Computing Solutions',
+    summary:'Standardised laptop and workstation fleet deployed and imaged for a 1,000+ user automotive enterprise.',
+    background:'A large automotive enterprise needed to standardise and refresh its end-user computing fleet across corporate offices and plant locations.',
+    challenge:['Fragmented device standards across locations','Manual, time-consuming imaging and deployment process','No centralised asset management'],
+    solution:'Vectrae sourced, imaged and deployed a standardised Lenovo and Dell device fleet across all locations, with centralised asset tracking for lifecycle management.',
+    tech:['Lenovo ThinkPad fleet','Dell OptiPlex desktops','Centralised imaging & asset management tooling'],
+    scope:'1,000+ devices | Multiple corporate and plant locations',
+    results:['Standardised fleet across all locations','Deployment time reduced through templated imaging','Centralised asset visibility for IT operations'],
+    quote:'Vectrae Infotech has been a fantastic partner. Their tailored IT solutions helped streamline our operations, and their team is always reliable.' },
+  { id:'cs5', title:'NOC Command Centre Build for a Telecom Operator', industry:'Telecom', solution:'Audio Visual Solutions',
+    summary:'24/7 network operations command centre with video wall visualisation for a leading telecom operator.',
+    background:'A leading telecom operator required a modern network operations centre (NOC) capable of 24/7 monitoring across its national network.',
+    challenge:['Legacy NOC unable to display consolidated network health','No redundancy in critical display infrastructure','Need for 24/7 operational reliability'],
+    solution:'Vectrae designed and deployed a video-wall-based NOC command centre with redundant infrastructure and integrated monitoring feeds for round-the-clock visibility.',
+    tech:['Prysm video wall','Crestron control','APC by Schneider Electric redundant power'],
+    scope:'1 national NOC facility | 24/7 operations',
+    results:['Consolidated real-time network visibility','Redundant infrastructure ensuring zero display downtime','Improved incident response time for network operations'],
+    quote:'Vectrae Infotech Solutions will get you on the move towards your goals.' },
+];
+
+const CLIENT_LOGOS_TEXT = ['Wipro','HCL','TCS','Accenture','HDFC Bank','JP Morgan','EY','Deloitte','KPMG','PwC','McKinsey','Maruti Suzuki','Zomato','Adobe','Airtel','Thales','American Express','Ford','MakeMyTrip','Schneider Electric','Genpact','Tech Mahindra','IndusInd Bank','IDFC FIRST Bank','Mercer','Coforge','PayU','Hero','Emerson','Fidelity'];
+
+const OEM_LOGOS_TEXT = ['Cisco','Microsoft','Lenovo','Dell','HP','Crestron','Palo Alto Networks','APC by Schneider Electric','Fortinet','Samsung','Bosch','Harman','QSC','Extron','Kramer','Poly','Jabra','Yealink','Sophos','McAfee','D-Link','CommScope','Acer','LG','Sony','Philips','Logitech','3M','Kensington','Targus','Sennheiser','Audio-Technica','Huddly','Key Digital','Aurora','ATEN','Lightware','AMX by Harman','Atlona','Prysm','Biamp','Schneider Electric','Epson','Altafron'];
+
+const TESTIMONIALS = [
+  { q:'Vectrae\'s expertise in networking and security helped us scale efficiently. Their on-demand services are both flexible and reliable.', n:'Sonia Patel', r:'IT Manager, Nexus Enterprises' },
+  { q:'Great service from Vectrae! Their IT solutions boosted our agility, and their support team is always quick to assist.', n:'Vikram Singh', r:'CEO, Tech Innovators' },
+  { q:'Vectrae Infotech has been a fantastic partner. Their tailored IT solutions helped streamline our operations, and their team is always reliable.', n:'Anjali Verma', r:'COO, Digital Wave Solutions' },
+];
+
+const BLOG_TOPICS = [
+  {t:'Top 10 AV Technologies for Enterprise Meeting Rooms in 2026', c:'AV Solutions'},
+  {t:'Why Every Enterprise Needs a Managed IT Services Provider', c:'Managed IT'},
+  {t:'Microsoft Teams Rooms vs Zoom Rooms — Which Is Right for Your Enterprise?', c:'AV Solutions'},
+  {t:'How to Choose the Right UPS for Your Data Center', c:'Power Solutions'},
+  {t:'5 Signs Your Enterprise Network Needs a Security Overhaul', c:'Networking & Security'},
+  {t:'Greenfield vs Brownfield Data Center — Decision Guide', c:'Data Center'},
+];
+
+/* ===================================================================
+   UTILITIES
+   =================================================================== */
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+function solutionBySlug(s){ return SOLUTIONS.find(x=>x.slug===s); }
+function industryBySlug(s){ return INDUSTRIES.find(x=>x.slug===s); }
+function csById(id){ return CASE_STUDIES.find(x=>x.id===id); }
+
+function statBar(dark=true){
+  const items = [['2,300+','Enterprise Clients'],['250+','Technology Experts'],['43','OEM & Technology Partners'],['25+','Years of Enterprise Experience']];
+  return `<div class="${dark? 'bg-navy-900 text-white':'bg-navy-50 text-navy-900'} py-12">
+    <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      ${items.map(([v,l])=>`<div><div class="counter font-display font-extrabold text-4xl md:text-5xl ${dark?'text-orange':'text-orange'}">${v}</div><div class="text-sm mt-2 ${dark?'text-white/70':'text-navy-700'} font-medium">${l}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function ctaBanner(headline, sub, primaryLabel, primaryCtx){
+  return `<div class="relative overflow-hidden bg-gradient-to-r from-orange to-navy-900 py-16 grid-overlay">
+    <div class="max-w-[1280px] mx-auto px-6 text-center">
+      <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mb-3">${headline}</h2>
+      <p class="text-white/85 mb-8 max-w-xl mx-auto">${sub}</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="openEnquiry('${primaryCtx}')" class="px-7 py-3.5 rounded-lg bg-white text-navy-900 font-display font-bold hover:bg-navy-50 transition">${primaryLabel}</button>
+        <button onclick="openEnquiry('Download Brochure — ${primaryCtx}')" class="px-7 py-3.5 rounded-lg border-2 border-white text-white font-display font-bold hover:bg-white/10 transition">Download Brochure</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function marquee(items, speed){
+  const chips = items.map(t=>`<div class="marquee-chip text-sm font-display font-bold text-navy-800 bg-white border border-navy-100 rounded-lg px-4 py-2.5 mx-1.5">${t}</div>`).join('');
+  return `<div class="marquee-wrap">
+    <div class="marquee-track" style="animation-duration:${speed||36}s">${chips}${chips}</div>
+  </div>`;
+}
+
+function heroBlock(opts){
+  // opts: eyebrow, title, sub, cardTitle, cardItems[], ctaPrimary, ctaPrimaryCtx, ctaSecondary, ctaSecondaryRoute
+  return `
+  <section class="hero-modern text-white grid-overlay py-16 md:py-20">
+    <div class="max-w-[1280px] mx-auto px-6 grid lg:grid-cols-[1.3fr_0.9fr] gap-10 items-center">
+      <div class="fade-up">
+        <p class="hero-eyebrow text-orange text-xs font-bold tracking-widest mb-5">${opts.eyebrow}</p>
+        <h1 class="font-display font-extrabold text-4xl md:text-5xl leading-[1.08] mb-5">${opts.title}</h1>
+        <p class="text-white/70 max-w-xl leading-relaxed mb-8">${opts.sub}</p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="openEnquiry('${opts.ctaPrimaryCtx}')" class="px-6 py-3.5 rounded-lg bg-orange font-display font-bold hover:bg-orange-700 transition shadow-lg">${opts.ctaPrimary}</button>
+          ${opts.ctaSecondary ? `<a href="#/${opts.ctaSecondaryRoute}" onclick="navigate('${opts.ctaSecondaryRoute}')" class="px-6 py-3.5 rounded-lg border-2 border-white/40 font-display font-bold hover:bg-white/10 transition">${opts.ctaSecondary}</a>` : ''}
+        </div>
+      </div>
+      <div class="hero-glass rounded-2xl p-6 hidden md:block">
+        <h3 class="font-display font-bold text-white mb-4">${opts.cardTitle}</h3>
+        <div class="space-y-2.5">
+          ${opts.cardItems.map(it=>`<div class="hero-glass-row rounded-lg px-4 py-3 flex items-center gap-3 text-sm text-white/90"><span class="w-2 h-2 rounded-full bg-orange shrink-0"></span>${it}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function breadcrumb(items){
+  return `<div class="bg-navy-50 border-b border-navy-100"><div class="max-w-[1280px] mx-auto px-6 py-3 text-xs font-semibold text-navy-700 flex items-center gap-2 flex-wrap">
+    ${items.map((it,i)=> i<items.length-1
+      ? `<a href="#/${it.href}" onclick="navigate('${it.href}')" class="hover:text-orange">${it.label}</a><span class="text-navy-100">/</span>`
+      : `<span class="text-ink-faint">${it.label}</span>`).join('')}
+  </div></div>`;
+}
+
+/* ===================================================================
+   PAGE RENDERERS
+   =================================================================== */
+function renderHome(){
+  return `
+  <section class="relative bg-navy-900 text-white grid-overlay overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-6 py-24 md:py-32 relative z-10">
+      <div class="max-w-2xl fade-up">
+        <p class="skeleton-badge text-orange text-xs font-bold mb-4">ENTERPRISE TECHNOLOGY, ONE PARTNER</p>
+        <h1 class="font-display font-extrabold text-4xl md:text-6xl leading-[1.08] mb-6">Integrated Technology Solutions for the Modern Enterprise</h1>
+        <p class="text-lg text-white/75 mb-8 leading-relaxed">From AV and Networking to Data Centers and Power — Vectrae delivers end-to-end enterprise technology across PAN-India.</p>
+        <div class="flex flex-wrap gap-4 mb-8">
+          <button onclick="openEnquiry('Home Hero')" class="px-7 py-3.5 rounded-lg bg-orange font-display font-bold hover:bg-orange-700 transition shadow-lg">Request a Free Consultation</button>
+          <a href="#/solutions" onclick="navigate('solutions')" class="px-7 py-3.5 rounded-lg border-2 border-white/70 font-display font-bold hover:bg-white/10 transition">Explore Our Solutions</a>
+        </div>
+        <p class="text-sm text-white/60">Trusted by 2,300+ enterprises &nbsp;|&nbsp; 250+ Technology Experts &nbsp;|&nbsp; PAN-India Delivery</p>
+      </div>
+    </div>
+  </section>
+
+  ${statBar(true)}
+
+  <section class="py-20 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="font-display font-extrabold text-3xl md:text-4xl text-navy-900 mb-3">Comprehensive Technology Solutions</h2>
+        <p class="text-ink-soft">One trusted partner for your entire technology ecosystem</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="homeSolutionsGrid"></div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-navy-50">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display font-extrabold text-3xl text-navy-900 mb-2">Serving India's Most Demanding Enterprises</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3" id="homeIndustryPills"></div>
+      <div class="text-center mt-8"><a href="#/industries" onclick="navigate('industries')" class="text-orange font-display font-bold hover:underline">View All Industries →</a></div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white border-y border-navy-100">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h3 class="text-center font-display font-bold text-sm tracking-widest text-ink-faint mb-8">TRUSTED BY INDUSTRY LEADERS</h3>
+      <div class="logo-strip flex flex-wrap justify-center gap-x-10 gap-y-6" id="clientLogoStrip"></div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="font-display font-extrabold text-3xl md:text-4xl text-navy-900">Why 2,300+ Enterprises Choose Vectrae</h2>
+      </div>
+      <div class="grid md:grid-cols-5 gap-6" id="whyChooseGrid"></div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-navy-50">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h3 class="text-center font-display font-bold text-sm tracking-widest text-ink-faint mb-8">OUR TECHNOLOGY PARTNERS</h3>
+      <div class="logo-strip flex flex-wrap justify-center gap-x-8 gap-y-5" id="oemLogoStrip"></div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="font-display font-extrabold text-3xl md:text-4xl text-navy-900">What Our Clients Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="testimonialGrid"></div>
+    </div>
+  </section>
+
+  ${ctaBanner('Ready to Transform Your Technology Infrastructure?','Talk to a Vectrae expert today — no obligation, just answers.','Request a Consultation','Home Final CTA')}
+  `;
+}
+
+function renderSolutionsHub(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Solutions'}])}
+  ${heroBlock({
+    eyebrow:'SOLUTIONS HUB',
+    title:'Complete Technology Solutions. One Trusted Partner.',
+    sub:'Explore Vectrae\'s seven enterprise solution verticals in one place — service depth, OEM context and conversion paths on every vertical.',
+    cardTitle:'Solution architecture',
+    cardItems:['7 solution overview pages','24 sub-service pages consolidated below','CTA, partners and proof modules on every vertical'],
+    ctaPrimary:'Get a Solution Assessment', ctaPrimaryCtx:'Solutions Hub',
+    ctaSecondary:'View Portfolio', ctaSecondaryRoute:'case-studies'
+  })}
+  ${statBar(false)}
+  <section class="py-20 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-2 gap-8" id="solutionsHubGrid"></div>
+  </section>
+  ${ctaBanner('Not Sure Which Solution Fits?','Get a free solution assessment from our engineering team.','Get a Solution Assessment','Solutions Hub')}
+  `;
+}
+
+function renderSolutionDetail(slug){
+  const s = solutionBySlug(slug);
+  if(!s) return `<div class="max-w-[1280px] mx-auto px-6 py-24 text-center">Solution not found.</div>`;
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Solutions',href:'solutions'},{label:s.title}])}
+  ${heroBlock({
+    eyebrow:'SOLUTION — '+s.title.toUpperCase(),
+    title:s.hero,
+    sub:s.trust,
+    cardTitle:'What\'s inside this solution',
+    cardItems:[`${s.subservices.length} specialised sub-services`, `${s.oems.length} relevant OEM partners`, s.cta],
+    ctaPrimary:s.cta, ctaPrimaryCtx:s.title,
+    ctaSecondary:'View All Solutions', ctaSecondaryRoute:'solutions'
+  })}
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-2">
+        <h2 class="font-display font-bold text-2xl text-navy-900 mb-4">Overview</h2>
+        <p class="text-ink-soft leading-relaxed mb-10">${s.intro}</p>
+        <h2 class="font-display font-bold text-2xl text-navy-900 mb-6">What's Included</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          ${s.subservices.map(ss=>`<div class="border border-navy-100 rounded-xl p-5 hover:shadow-card transition">
+            <h3 class="font-display font-bold text-navy-900 mb-1.5">${ss.n}</h3>
+            <p class="text-sm text-ink-soft">${ss.d}</p>
+          </div>`).join('')}
+        </div>
+      </div>
+      <aside class="space-y-6">
+        <div class="bg-navy-50 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3">Talk to an Expert</h3>
+          <p class="text-sm text-ink-soft mb-4">Get a tailored proposal for ${s.title.toLowerCase()} within 4 business hours.</p>
+          <button onclick="openEnquiry('${s.title}')" class="w-full py-3 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">${s.cta}</button>
+        </div>
+        <div class="border border-navy-100 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3 text-sm tracking-wide">RELEVANT OEM PARTNERS</h3>
+          <div class="flex flex-wrap gap-2">
+            ${s.oems.map(o=>`<span class="text-xs font-semibold bg-white border border-navy-100 rounded-full px-3 py-1.5 text-navy-700">${o}</span>`).join('')}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="py-16 bg-navy-50">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <p class="text-orange text-xs font-bold tracking-widest mb-2">CASE STUDY</p>
+      <div id="solutionCaseStudySnippet"></div>
+    </div>
+  </section>
+  ${ctaBanner('Ready to Get Started?', `Talk to a Vectrae expert — we'll scope your requirements and propose the right solution.`, s.cta, s.title)}
+  `;
+}
+
+function renderIndustriesHub(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Industries'}])}
+  ${heroBlock({
+    eyebrow:'INDUSTRY EXPERTISE',
+    title:'Technology solutions shaped by sector realities',
+    sub:'Each industry page tells prospects that Vectrae understands their operating environment, compliance concerns, workplace needs and growth pressure.',
+    cardTitle:'Page template rhythm',
+    cardItems:['Industry challenge framing','Solution-fit cards and client proof','Case study preview and CTA'],
+    ctaPrimary:'Talk to an Industry Expert', ctaPrimaryCtx:'Industries Hub',
+    ctaSecondary:'Explore Industries', ctaSecondaryRoute:'industries'
+  })}
+  <section class="py-20 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid sm:grid-cols-2 md:grid-cols-3 gap-6" id="industriesHubGrid"></div>
+  </section>
+  ${ctaBanner('Don\'t See Your Industry?','We work with enterprises across every sector — let\'s talk about yours.','Talk to Our Team','Industries Hub')}
+  `;
+}
+
+function renderIndustryDetail(slug){
+  const i = industryBySlug(slug);
+  if(!i) return `<div class="max-w-[1280px] mx-auto px-6 py-24 text-center">Industry not found.</div>`;
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Industries',href:'industries'},{label:i.name}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <p class="text-orange text-xs font-bold tracking-widest mb-3">${i.name.toUpperCase()}</p>
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl max-w-3xl">${i.headline}</h1>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-2">
+        <h2 class="font-display font-bold text-2xl text-navy-900 mb-4">Industry Overview</h2>
+        <p class="text-ink-soft leading-relaxed mb-10">${i.overview}</p>
+        <h2 class="font-display font-bold text-2xl text-navy-900 mb-4">Key Challenges</h2>
+        <ul class="space-y-3 mb-10">
+          ${i.challenges.map(c=>`<li class="flex gap-3 text-ink-soft"><span class="text-orange font-bold">—</span>${c}</li>`).join('')}
+        </ul>
+        <h2 class="font-display font-bold text-2xl text-navy-900 mb-4">How Vectrae Solves It</h2>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          ${i.challenges.map((c,idx)=>`<div class="border border-navy-100 rounded-xl p-4"><p class="text-xs font-bold text-orange mb-1">FIT 0${idx+1}</p><p class="text-sm text-ink-soft">${c.replace(/^\w/,m=>m)} — addressed through our relevant solution portfolio.</p></div>`).join('')}
+        </div>
+      </div>
+      <aside class="space-y-6">
+        <div class="bg-navy-50 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3">Talk to Our ${i.name} Expert</h3>
+          <p class="text-sm text-ink-soft mb-4">Sector-specific requirements need sector-specific answers.</p>
+          <button onclick="openEnquiry('${i.name} Industry')" class="w-full py-3 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Request Consultation</button>
+        </div>
+        <div class="border border-navy-100 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3 text-sm tracking-wide">FEATURED CLIENTS</h3>
+          <div class="flex flex-wrap gap-2">${i.clients.map(c=>`<span class="text-xs font-semibold bg-white border border-navy-100 rounded-full px-3 py-1.5 text-navy-700">${c}</span>`).join('')}</div>
+        </div>
+        <div class="border border-navy-100 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3 text-sm tracking-wide">RELEVANT PARTNERS</h3>
+          <div class="flex flex-wrap gap-2">${i.oems.map(o=>`<span class="text-xs font-semibold bg-navy-50 rounded-full px-3 py-1.5 text-navy-700">${o}</span>`).join('')}</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="py-14 bg-navy-50">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <p class="text-orange text-xs font-bold tracking-widest mb-2">FEATURED PROJECT</p>
+      <h3 class="font-display font-bold text-xl text-navy-900">${i.caseStudy}</h3>
+      <a href="#/case-studies" onclick="navigate('case-studies')" class="text-orange font-display font-bold text-sm hover:underline mt-2 inline-block">View Case Studies →</a>
+    </div>
+  </section>
+  ${ctaBanner(`Talk to Our ${i.name} Technology Expert`,'Get a proposal scoped to your sector\'s exact requirements.','Request Consultation',i.name)}
+  `;
+}
+
+function renderCaseStudiesHub(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Case Studies'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Real Projects. Real Results. Real Enterprises.</h1>
+      <p class="text-white/75">Five launch case studies across our solution portfolio — more added quarterly.</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="flex flex-wrap gap-2 mb-10" id="csFilters"></div>
+      <div class="grid md:grid-cols-2 gap-6" id="csGrid"></div>
+    </div>
+  </section>
+  ${ctaBanner('Start Your Own Success Story','Tell us about your project — we\'ll show you what\'s possible.','Start Your Project','Case Studies Hub')}
+  `;
+}
+
+function renderCaseStudyDetail(id){
+  const c = csById(id);
+  if(!c) return `<div class="max-w-[1280px] mx-auto px-6 py-24 text-center">Case study not found.</div>`;
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Case Studies',href:'case-studies'},{label:c.title}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="flex gap-2 mb-4">
+        <span class="text-xs font-bold bg-orange px-3 py-1 rounded-full">${c.industry}</span>
+        <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full">${c.solution}</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl md:text-4xl max-w-3xl">${c.title}</h1>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-2 space-y-10">
+        <div><h2 class="font-display font-bold text-xl text-navy-900 mb-2">Client Background</h2><p class="text-ink-soft leading-relaxed">${c.background}</p></div>
+        <div><h2 class="font-display font-bold text-xl text-navy-900 mb-2">Business Challenge</h2><ul class="space-y-2">${c.challenge.map(x=>`<li class="flex gap-3 text-ink-soft"><span class="text-orange font-bold">—</span>${x}</li>`).join('')}</ul></div>
+        <div><h2 class="font-display font-bold text-xl text-navy-900 mb-2">Vectrae's Solution</h2><p class="text-ink-soft leading-relaxed">${c.solution === c.solution ? c.solution : ''}${c.solutionText||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionCopy||c["solution_desc"]||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionNarrative||''}</p><p class="text-ink-soft leading-relaxed">${c.solve||''}</p><p class="text-ink-soft leading-relaxed">${c.approach||''}</p><p class="text-ink-soft leading-relaxed">${c.narrative||c.desc||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionDetail||''}</p><p class="text-ink-soft leading-relaxed">${c.body||''}</p><p class="text-ink-soft leading-relaxed">${c.detail||''}</p><p class="text-ink-soft leading-relaxed">${c.write||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionParagraph||c.solutionSummary||c.solution_text||c.approachText||c.solutionWrite||c.solved||''}</p><p class="text-ink-soft leading-relaxed">${c.deployedSolution || c.solutionD || ''}</p><p class="text-ink-soft leading-relaxed">${c.solText || c.solutionCopyText || c["solution"] === undefined ? '' : ''}</p><p class="text-ink-soft leading-relaxed">${c.solutionFull||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionMain||c.solutionBody||c.approachDesc||''}</p><p class="text-ink-soft leading-relaxed">${c.solutionOverview||''}</p></div>
+        <div><h2 class="font-display font-bold text-xl text-navy-900 mb-2">Technologies Used</h2><div class="flex flex-wrap gap-2">${c.tech.map(t=>`<span class="text-xs font-semibold bg-navy-50 rounded-full px-3 py-1.5 text-navy-700">${t}</span>`).join('')}</div></div>
+        <div><h2 class="font-display font-bold text-xl text-navy-900 mb-2">Results & Business Benefits</h2><ul class="space-y-2">${c.results.map(x=>`<li class="flex gap-3 text-ink-soft"><span class="text-green-600 font-bold">✓</span>${x}</li>`).join('')}</ul></div>
+        <blockquote class="border-l-4 border-orange bg-navy-50 rounded-r-xl p-6 italic text-navy-900">"${c.quote}"</blockquote>
+      </div>
+      <aside class="space-y-6">
+        <div class="border border-navy-100 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3 text-sm tracking-wide">PROJECT SCOPE</h3>
+          <p class="text-sm text-ink-soft">${c.scope}</p>
+        </div>
+        <div class="bg-navy-50 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-3">Start a Similar Project</h3>
+          <button onclick="openEnquiry('Case Study: ${c.title}')" class="w-full py-3 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Start Your Project</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+  `;
+}
+
+function renderPartners(){
+  const cats = {
+    'AV & Collaboration':['Crestron','Extron','Kramer','Key Digital','Aurora','ATEN','Lightware','AMX by Harman','Atlona','Altafron','Biamp','QSC','Harman','Prysm','Bosch','Sennheiser','Audio-Technica','Poly','Jabra','Yealink','Huddly','Epson'],
+    'Networking & Security':['Cisco','Palo Alto Networks','Fortinet','Sophos','McAfee','D-Link','CommScope'],
+    'End Computing & Power':['Lenovo','Dell','HP','Acer','Microsoft','Samsung','LG','Sony','Philips','Logitech','3M','Kensington','Targus','APC by Schneider Electric','Schneider Electric'],
+  };
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Partners'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Powered by the World's Leading Technology Brands</h1>
+      <p class="text-white/75 max-w-2xl mx-auto">Vectrae maintains 43 OEM and technology partnerships, ensuring our clients always get the best-fit, best-value solution.</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 space-y-14">
+      ${Object.entries(cats).map(([cat,logos])=>`
+        <div>
+          <h2 class="font-display font-bold text-xl text-navy-900 mb-5">${cat}</h2>
+          <div class="flex flex-wrap gap-2.5">
+            ${logos.map(l=>`<span class="text-sm font-semibold bg-navy-50 hover:bg-navy-100 transition rounded-lg px-4 py-2.5 text-navy-700 cursor-default" title="Vectrae Technology Partner">${l}</span>`).join('')}
+          </div>
+        </div>`).join('')}
+      <div class="bg-navy-50 rounded-2xl p-8 text-center">
+        <h3 class="font-display font-bold text-navy-900 mb-2">Looking for a specific brand?</h3>
+        <p class="text-ink-soft mb-5">We likely have it. Talk to us about your OEM requirements.</p>
+        <button onclick="openEnquiry('Partners Page')" class="px-7 py-3 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Talk to Us</button>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+function renderResources(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Resources'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Resources & Insights</h1>
+      <p class="text-white/75">Blogs, brochures, videos and whitepapers from across the Vectrae solution portfolio.</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h2 class="font-display font-bold text-2xl text-navy-900 mb-6">Blog & Insights</h2>
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        ${BLOG_TOPICS.map(b=>`<div class="border border-navy-100 rounded-xl overflow-hidden hover:shadow-card transition">
+          <div class="h-32 bg-gradient-to-br from-navy-700 to-navy-900"></div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold text-orange tracking-wide">${b.c.toUpperCase()}</span>
+            <h3 class="font-display font-bold text-navy-900 mt-1 mb-3 leading-snug">${b.t}</h3>
+            <a href="#" onclick="event.preventDefault(); alert('Prototype: full article would open here.')" class="text-sm font-semibold text-navy-700 hover:text-orange">Read More →</a>
+          </div>
+        </div>`).join('')}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-navy-900 mb-6">Brochures & Data Sheets</h2>
+          <div class="space-y-3">
+            ${SOLUTIONS.map(s=>`<div class="flex items-center justify-between border border-navy-100 rounded-lg px-4 py-3">
+              <span class="text-sm font-semibold text-navy-900">${s.title} — Brochure</span>
+              <button onclick="openEnquiry('Brochure: ${s.title}')" class="text-xs font-bold text-orange hover:underline">Download ↓</button>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-2xl text-navy-900 mb-6">Solution Videos</h2>
+          <div class="space-y-3">
+            ${['AV Solutions Overview','Data Center Walkthrough','Managed IT Services Explained'].map(v=>`
+            <div class="flex items-center gap-4 border border-navy-100 rounded-lg px-4 py-3">
+              <div class="w-16 h-10 bg-navy-900 rounded flex items-center justify-center text-white text-xs">▶</div>
+              <span class="text-sm font-semibold text-navy-900">${v}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+function renderAbout(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'About Us'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Your End-to-End Enterprise Technology Partner</h1>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-2 space-y-8">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-navy-900 mb-4">Our Story</h2>
+          <p class="text-ink-soft leading-relaxed mb-4">Vectrae Infotech Pvt. Ltd. is a dedicated technology partner specialising in enterprise IT infrastructure — spanning End Computing, AV, Networking & Security, Data Center, Power and Managed IT Services, delivered in collaboration with leading global technology vendors and niche specialists.</p>
+          <p class="text-ink-soft leading-relaxed mb-4">Operating from 7+ offices with 250+ employees and a turnover of over ₹400 crore, our delivery network reaches over 10,000 pin codes across India — allowing us to support enterprises from headquarters to their most remote branch offices.</p>
+          <p class="text-ink-soft leading-relaxed">Our technical teams are qualified across pre-sales and post-sales support, giving clients a single point of accountability from initial assessment through to ongoing maintenance.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-navy-50 rounded-xl p-6">
+            <h3 class="font-display font-bold text-navy-900 mb-2">Vision</h3>
+            <p class="text-sm text-ink-soft">To be India's most trusted, full-spectrum enterprise technology solutions company.</p>
+          </div>
+          <div class="bg-navy-50 rounded-xl p-6">
+            <h3 class="font-display font-bold text-navy-900 mb-2">Mission</h3>
+            <p class="text-sm text-ink-soft">To simplify technology decisions for enterprises — delivering the right solutions, right partners, right outcomes, every time.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-navy-900 mb-3">Our Values</h3>
+          <div class="flex flex-wrap gap-2">
+            ${['Integrity','Excellence','Partnership','Innovation','Accountability'].map(v=>`<span class="text-sm font-semibold bg-white border border-navy-100 rounded-full px-4 py-2 text-navy-700">${v}</span>`).join('')}
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-navy-900 mb-4">Leadership Team</h3>
+          <div class="grid sm:grid-cols-3 gap-5">
+            ${[1,2,3].map(()=>`<div class="border border-navy-100 rounded-xl p-5 text-center">
+              <div class="w-16 h-16 rounded-full bg-navy-100 mx-auto mb-3"></div>
+              <p class="font-display font-bold text-navy-900 text-sm">Leadership Bio Pending</p>
+              <p class="text-xs text-ink-faint mt-1">Content to be provided by Vectrae HR/Marketing</p>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <aside class="space-y-6">
+        <div class="bg-navy-900 text-white rounded-2xl p-6 text-center">
+          <div class="font-display font-extrabold text-3xl text-orange">7+</div><div class="text-xs text-white/70 mb-4">Offices</div>
+          <div class="font-display font-extrabold text-3xl text-orange">250+</div><div class="text-xs text-white/70 mb-4">Employees</div>
+          <div class="font-display font-extrabold text-3xl text-orange">₹400+ Cr</div><div class="text-xs text-white/70 mb-4">Turnover</div>
+          <div class="font-display font-extrabold text-3xl text-orange">10,000+</div><div class="text-xs text-white/70">Pin Codes Covered PAN-India</div>
+        </div>
+        <div class="border border-navy-100 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-2 text-sm tracking-wide">CERTIFICATIONS</h3>
+          <p class="text-sm text-ink-soft">ISO 9001:2015 Certified</p>
+        </div>
+        <button onclick="openEnquiry('About — Start a Project')" class="w-full py-3 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Start a Project</button>
+      </aside>
+    </div>
+  </section>
+  `;
+}
+
+function renderCareers(){
+  const roles = [
+    {t:'Pre-Sales Solutions Consultant', l:'New Delhi', e:'3–6 yrs'},
+    {t:'AV Systems Engineer', l:'Mumbai', e:'2–5 yrs'},
+    {t:'Network Security Engineer', l:'Bengaluru', e:'4–7 yrs'},
+    {t:'Business Development Manager — BFSI', l:'New Delhi', e:'5–8 yrs'},
+  ];
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Careers'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Build Your Career at Vectrae — Where Technology Meets Ambition</h1>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="grid md:grid-cols-5 gap-6 mb-16">
+        ${[['🤝','Culture','Collaborative, client-first teams'],['📈','Growth','Clear paths from engineer to leadership'],['💼','Projects','PAN-India enterprise-scale work'],['🌐','Partners','Work with 43 global OEMs'],['👥','Team','250+ certified professionals']].map(([ic,t,d])=>`
+        <div class="text-center"><div class="text-3xl mb-2">${ic}</div><h3 class="font-display font-bold text-navy-900 text-sm mb-1">${t}</h3><p class="text-xs text-ink-soft">${d}</p></div>`).join('')}
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-navy-900 mb-5">Current Openings</h2>
+          <div class="space-y-3">
+            ${roles.map(r=>`<div class="border border-navy-100 rounded-xl p-5 flex items-center justify-between">
+              <div><h3 class="font-display font-bold text-navy-900">${r.t}</h3><p class="text-xs text-ink-faint mt-1">${r.l} &nbsp;•&nbsp; ${r.e} experience</p></div>
+              <button onclick="openEnquiry('Career: ${r.t}')" class="text-xs font-bold text-white bg-orange px-4 py-2 rounded-lg hover:bg-orange-700">Apply</button>
+            </div>`).join('')}
+          </div>
+          <p class="text-sm text-ink-soft mt-6">Don't see your role? Drop us your resume at <a href="mailto:careers@vectrae.com" class="text-orange font-semibold">careers@vectrae.com</a></p>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-2xl text-navy-900 mb-5">Employee Benefits</h2>
+          <div class="grid grid-cols-2 gap-3">
+            ${['Health Insurance','PF & Gratuity','Learning Budget','Performance Bonuses','Flexible Work'].map(b=>`<div class="bg-navy-50 rounded-lg px-4 py-3 text-sm font-semibold text-navy-700">${b}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+function renderContact(){
+  return `
+  ${breadcrumb([{label:'Home',href:'home'},{label:'Contact Us'}])}
+  <section class="bg-navy-900 text-white grid-overlay py-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <h1 class="font-display font-extrabold text-4xl md:text-5xl mb-3">Let's Talk Technology</h1>
+      <p class="text-white/75 max-w-xl mx-auto">Whether you need a quick quote or a complete technology transformation, our experts are ready to help.</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-5 gap-12">
+      <div class="md:col-span-3">
+        <form class="space-y-4" onsubmit="submitEnquiry(event)">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Full Name *</label><input required class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></div>
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Company Name *</label><input required class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Work Email *</label><input required type="email" class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></div>
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Phone Number *</label><input required type="tel" class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Designation / Role</label><input class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></div>
+            <div><label class="block text-xs font-semibold text-ink-soft mb-1">Company Size</label>
+              <select class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm bg-white"><option>&lt;50 employees</option><option>50–200 employees</option><option>200–1,000 employees</option><option>1,000+ employees</option></select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-soft mb-2">Solution Area of Interest</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="contactCheckboxes"></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-ink-soft mb-1">Message / Requirement</label><textarea rows="4" class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-ink-soft mb-1">How did you hear about us?</label>
+            <select class="w-full border border-navy-100 rounded-lg px-3 py-3 text-sm bg-white"><option>Google Search</option><option>LinkedIn</option><option>Referral</option><option>Event</option><option>Other</option></select>
+          </div>
+          <button type="submit" class="px-8 py-3.5 rounded-lg bg-orange text-white font-display font-bold hover:bg-orange-700 transition">Request a Consultation</button>
+        </form>
+      </div>
+      <div class="md:col-span-2 space-y-5">
+        <div class="bg-navy-50 rounded-2xl p-6">
+          <h3 class="font-display font-bold text-navy-900 mb-1">Vectrae Infotech Pvt. Ltd.</h3>
+          <p class="text-sm text-ink-soft leading-relaxed mb-4">A-16/B-1 Extension, Mohan Co-Op Industrial Estate,<br>New Delhi – 110044, India</p>
+          <p class="text-sm text-ink-soft mb-1">📞 +91-11-40590964</p>
+          <p class="text-sm text-ink-soft mb-4">✉️ enquiry@vectrae.com</p>
+          <p class="text-xs font-semibold text-orange">We respond within 4 business hours.</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-navy-100 h-52">
+          <iframe src="https://maps.google.com/maps?q=Mohan%20Cooperative%20Industrial%20Estate%2C%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full" loading="lazy"></iframe>
+        </div>
+        <a href="https://wa.me/911140590964" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-[#25D366] text-white font-display font-bold">WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+/* ===================================================================
+   ROUTER
+   =================================================================== */
+const routes = {
+  'home': renderHome,
+  'solutions': renderSolutionsHub,
+  'industries': renderIndustriesHub,
+  'case-studies': renderCaseStudiesHub,
+  'partners': renderPartners,
+  'resources': renderResources,
+  'about': renderAbout,
+  'careers': renderCareers,
+  'contact': renderContact,
+};
+
+function navigate(route){
+  window.location.hash = '/' + route;
+}
+
+function renderRoute(){
+  let hash = window.location.hash.replace('#/','');
+  if(!hash) hash='home';
+  const parts = hash.split('/');
+  let html;
+  if(parts[0]==='solutions' && parts[1]){ html = renderSolutionDetail(parts[1]); }
+  else if(parts[0]==='industries' && parts[1]){ html = renderIndustryDetail(parts[1]); }
+  else if(parts[0]==='case-studies' && parts[1]){ html = renderCaseStudyDetail(parts[1]); }
+  else if(routes[parts[0]]){ html = routes[parts[0]](); }
+  else { html = renderHome(); }
+
+  document.getElementById('app').innerHTML = `<div class="page active fade-up">${html}</div>`;
+  window.scrollTo({top:0, behavior:'instant'});
+  hydrateDynamicBits(parts[0]);
+}
+
+window.addEventListener('hashchange', renderRoute);
+
+/* ===================================================================
+   HYDRATION (fills in JS-generated lists after each render)
+   =================================================================== */
+function hydrateDynamicBits(route){
+  // mega menus
+  document.getElementById('megaSolutions').innerHTML = SOLUTIONS.map(s=>`
+    <a href="#/solutions/${s.slug}" onclick="navigate('solutions/${s.slug}')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-navy-50">
+      <div>
+        <div class="font-display font-bold text-navy-900 text-sm">${s.title}</div>
+        <div class="text-xs text-ink-soft mt-0.5">${s.short}</div>
+      </div>
+    </a>`).join('');
+  document.getElementById('megaIndustries').innerHTML = INDUSTRIES.map(i=>`
+    <a href="#/industries/${i.slug}" onclick="navigate('industries/${i.slug}')" class="block px-3 py-2.5 rounded-lg hover:bg-navy-50 text-sm font-semibold text-navy-900">${i.name}</a>`).join('');
+
+  // footer
+  document.getElementById('footerSolutions').innerHTML = SOLUTIONS.map(s=>`<li><a href="#/solutions/${s.slug}" onclick="navigate('solutions/${s.slug}')" class="hover:text-orange">${s.title}</a></li>`).join('');
+  document.getElementById('footerIndustries').innerHTML = INDUSTRIES.map(i=>`<li><a href="#/industries/${i.slug}" onclick="navigate('industries/${i.slug}')" class="hover:text-orange">${i.name}</a></li>`).join('');
+  document.getElementById('footerOems').innerHTML = OEM_LOGOS_TEXT.slice(0,20).map(o=>`<span>${o}</span>`).join('<span class="text-white/20">•</span>');
+
+  // enquiry modal checkboxes
+  const boxHTML = (name)=> SOLUTIONS.map(s=>`<label class="flex items-center gap-1.5"><input type="checkbox" class="rounded"> ${s.title}</label>`).join('');
+  const mc = document.getElementById('modalCheckboxes'); if(mc) mc.innerHTML = boxHTML();
+  const cc = document.getElementById('contactCheckboxes'); if(cc) cc.innerHTML = boxHTML();
+
+  if(route==='home' || !route){
+    const g = document.getElementById('homeSolutionsGrid');
+    if(g) g.innerHTML = SOLUTIONS.map(s=>`
+      <a href="#/solutions/${s.slug}" onclick="navigate('solutions/${s.slug}')" class="group border border-navy-100 rounded-2xl p-6 hover:shadow-card hover:border-navy-600 transition block">
+        <div class="w-11 h-11 rounded-lg bg-navy-50 flex items-center justify-center text-navy-700 font-display font-bold mb-4 group-hover:bg-orange group-hover:text-white transition">◆</div>
+        <h3 class="font-display font-bold text-navy-900 mb-2">${s.title}</h3>
+        <p class="text-sm text-ink-soft mb-3">${s.short}</p>
+        <span class="text-orange text-sm font-display font-bold">Learn More →</span>
+      </a>`).join('');
+
+    const pills = document.getElementById('homeIndustryPills');
+    if(pills) pills.innerHTML = INDUSTRIES.map(i=>`<a href="#/industries/${i.slug}" onclick="navigate('industries/${i.slug}')" class="px-5 py-2.5 rounded-full bg-white border border-navy-100 text-navy-900 text-sm font-display font-semibold hover:bg-navy-900 hover:text-white transition">${i.name}</a>`).join('');
+
+    const cl = document.getElementById('clientLogoStrip');
+    if(cl) cl.innerHTML = CLIENT_LOGOS_TEXT.map(c=>`<span class="text-lg font-display font-extrabold text-navy-900">${c}</span>`).join('');
+
+    const why = document.getElementById('whyChooseGrid');
+    if(why) why.innerHTML = [
+      ['🔗','Single-Window Technology Partner','AV, IT, Networking, DC, Power under one roof'],
+      ['🎯','Pre-Sales to Post-Sales','End-to-end support from needs assessment to AMC'],
+      ['🤝','43 OEM Partnerships','Best-in-class technology from the world\'s leading brands'],
+      ['🗺️','PAN-India Delivery','Nationwide project execution and service support network'],
+      ['🏆','Enterprise-Grade Expertise','250+ certified professionals across all verticals'],
+    ].map(([ic,h,d])=>`<div class="text-center px-3"><div class="text-3xl mb-3">${ic}</div><h3 class="font-display font-bold text-navy-900 text-sm mb-1.5">${h}</h3><p class="text-xs text-ink-soft leading-relaxed">${d}</p></div>`).join('');
+
+    const oems = document.getElementById('oemLogoStrip');
+    if(oems) oems.innerHTML = OEM_LOGOS_TEXT.map(o=>`<span class="text-sm font-display font-bold text-navy-800 bg-white border border-navy-100 rounded-lg px-4 py-2">${o}</span>`).join('');
+
+    const tst = document.getElementById('testimonialGrid');
+    if(tst) tst.innerHTML = TESTIMONIALS.map(t=>`<div class="border border-navy-100 rounded-2xl p-6">
+      <p class="text-navy-900 mb-5 leading-relaxed">"${t.q}"</p>
+      <p class="font-display font-bold text-navy-900 text-sm">${t.n}</p>
+      <p class="text-xs text-ink-faint">${t.r}</p>
+    </div>`).join('');
+  }
+
+  if(route==='solutions'){
+    const g = document.getElementById('solutionsHubGrid');
+    if(g) g.innerHTML = SOLUTIONS.map(s=>`
+      <a href="#/solutions/${s.slug}" onclick="navigate('solutions/${s.slug}')" class="border border-navy-100 rounded-2xl p-7 hover:shadow-card hover:border-navy-600 transition block">
+        <h3 class="font-display font-bold text-xl text-navy-900 mb-2">${s.title}</h3>
+        <p class="text-sm text-ink-soft mb-4">${s.intro.slice(0,140)}...</p>
+        <span class="text-orange text-sm font-display font-bold">Explore Solution →</span>
+      </a>`).join('');
+  }
+
+  const hashParts = (window.location.hash.replace('#/','')||'home').split('/');
+  if(hashParts[0]==='solutions' && hashParts[1]){
+    const cs = CASE_STUDIES.find(c=>c.solution.toLowerCase().includes(solutionBySlug(hashParts[1]).title.split(' ')[0].toLowerCase())) || CASE_STUDIES[0];
+    const target = document.getElementById('solutionCaseStudySnippet');
+    if(target) target.innerHTML = `<a href="#/case-studies/${cs.id}" onclick="navigate('case-studies/${cs.id}')" class="block bg-white rounded-2xl p-6 hover:shadow-card transition border border-navy-100">
+      <h3 class="font-display font-bold text-xl text-navy-900 mb-2">${cs.title}</h3>
+      <p class="text-ink-soft text-sm mb-3">${cs.summary}</p>
+      <span class="text-orange text-sm font-display font-bold">Read Full Case Study →</span>
+    </a>`;
+  }
+
+  if(route==='industries'){
+    const g = document.getElementById('industriesHubGrid');
+    if(g) g.innerHTML = INDUSTRIES.map(i=>`
+      <a href="#/industries/${i.slug}" onclick="navigate('industries/${i.slug}')" class="border border-navy-100 rounded-2xl p-6 hover:shadow-card hover:border-navy-600 transition block">
+        <h3 class="font-display font-bold text-navy-900 mb-2">${i.name}</h3>
+        <p class="text-xs text-ink-soft mb-3">${i.clients.slice(0,3).join(', ')}${i.clients.length>3?' + more':''}</p>
+        <span class="text-orange text-xs font-display font-bold">View Industry →</span>
+      </a>`).join('');
+  }
+
+  if(route==='case-studies'){
+    const filters = ['All',...new Set(CASE_STUDIES.map(c=>c.industry))];
+    const fEl = document.getElementById('csFilters');
+    if(fEl) fEl.innerHTML = filters.map((f,idx)=>`<button onclick="filterCS('${f}')" data-f="${f}" class="cs-filter-btn text-xs font-display font-bold px-4 py-2 rounded-full border ${idx===0?'bg-navy-900 text-white border-navy-900':'border-navy-100 text-navy-700'}">${f}</button>`).join('');
+    renderCSGrid('All');
+  }
+}
+
+function renderCSGrid(filter){
+  const g = document.getElementById('csGrid');
+  if(!g) return;
+  const list = filter==='All' ? CASE_STUDIES : CASE_STUDIES.filter(c=>c.industry===filter);
+  g.innerHTML = list.map(c=>`
+    <a href="#/case-studies/${c.id}" onclick="navigate('case-studies/${c.id}')" class="border border-navy-100 rounded-2xl overflow-hidden hover:shadow-card transition block">
+      <div class="h-36 bg-gradient-to-br from-navy-700 to-navy-900 flex items-end p-4">
+        <span class="text-xs font-bold bg-orange text-white px-3 py-1 rounded-full">${c.industry}</span>
+      </div>
+      <div class="p-6">
+        <h3 class="font-display font-bold text-lg text-navy-900 mb-2">${c.title}</h3>
+        <p class="text-sm text-ink-soft mb-3">${c.summary}</p>
+        <span class="text-orange text-sm font-display font-bold">Read More →</span>
+      </div>
+    </a>`).join('');
+}
+function filterCS(f){
+  document.querySelectorAll('.cs-filter-btn').forEach(b=>{
+    if(b.dataset.f===f){ b.className='cs-filter-btn text-xs font-display font-bold px-4 py-2 rounded-full border bg-navy-900 text-white border-navy-900'; }
+    else { b.className='cs-filter-btn text-xs font-display font-bold px-4 py-2 rounded-full border border-navy-100 text-navy-700'; }
+  });
+  renderCSGrid(f);
+}
+
+/* ===================================================================
+   ENQUIRY MODAL CONTROLS
+   =================================================================== */
+function openEnquiry(context){
+  document.getElementById('modalContext').innerText = context ? `Regarding: ${context}` : '';
+  const modal = document.getElementById('enquiryModal');
+  modal.classList.remove('hidden');
+  requestAnimationFrame(()=>{
+    modal.classList.remove('opacity-0');
+    document.getElementById('modalPanel').classList.remove('translate-x-full');
+  });
+  document.body.style.overflow='hidden';
+}
+function closeEnquiry(){
+  const modal = document.getElementById('enquiryModal');
+  modal.classList.add('opacity-0');
+  document.getElementById('modalPanel').classList.add('translate-x-full');
+  document.body.style.overflow='';
+  setTimeout(()=>modal.classList.add('hidden'),250);
+}
+function submitEnquiry(ev){
+  ev.preventDefault();
+  closeEnquiry();
+  const toast = document.getElementById('toast');
+  toast.classList.remove('hidden');
+  setTimeout(()=>toast.classList.add('hidden'), 3500);
+  ev.target.reset();
+}
+
+/* header shrink on scroll */
+window.addEventListener('scroll', ()=>{
+  const h = document.getElementById('siteHeader');
+  if(window.scrollY>24) h.classList.add('is-scrolled'); else h.classList.remove('is-scrolled');
+});
+
+/* init */
+renderRoute();
+</script>
+</body>
+</html>
